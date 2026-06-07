@@ -1,0 +1,290 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#0f172a;
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    text-align:center;
+    padding:25px;
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+header h1{
+    font-size:2rem;
+    margin-bottom:8px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.dashboard{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.progress{
+    width:100%;
+    height:20px;
+    background:#334155;
+    border-radius:50px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+#progressFill{
+    width:0%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        #22c55e,
+        #16a34a
+    );
+    transition:0.5s;
+}
+
+.controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+select,
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+}
+
+button{
+    cursor:pointer;
+    background:#2563eb;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+button:disabled{
+    background:#475569;
+    cursor:not-allowed;
+}
+
+#levelContainer{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fill,minmax(220px,1fr));
+    gap:10px;
+    margin-bottom:20px;
+}
+
+#levelContainer button{
+    background:#1e293b;
+    border:1px solid #334155;
+    text-align:left;
+}
+
+.typingCard{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+#targetText{
+    margin:15px 0;
+    line-height:1.8;
+    font-size:18px;
+    color:#cbd5e1;
+}
+
+.level-description,
+.level-meta{
+    margin:6px 0;
+    color:#94a3b8;
+    font-size:0.95rem;
+}
+
+.performance-suggestion{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#fde68a;
+}
+
+.suggestion-icon{
+    font-size:1.1rem;
+}
+
+.level-description{
+    min-height:22px;
+}
+
+#nextLevelBtn{
+    width:100%;
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    cursor:pointer;
+    color:#fff;
+    transition:0.3s;
+}
+
+#nextLevelBtn:disabled{
+    background:#475569;
+    cursor:not-allowed;
+}
+
+.history-card{
+    margin-top:20px;
+    padding:20px;
+    background:#1e293b;
+    border-radius:15px;
+}
+
+.history-card h3{
+    margin-bottom:15px;
+    color:#94a3b8;
+}
+
+#historyList{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+#historyList li{
+    padding:12px;
+    border-bottom:1px solid #334155;
+    color:#cbd5e1;
+}
+
+#historyList li:last-child{
+    border-bottom:none;
+}
+
+.correct{
+    color:#22c55e;
+}
+
+.wrong{
+    color:#ef4444;
+    background:#fee2e2;
+    border-radius:3px;
+}
+
+textarea{
+    width:100%;
+    min-height:180px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    resize:none;
+    font-size:18px;
+    outline:none;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:
+    repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.stat{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.stat h3{
+    margin-bottom:10px;
+    color:#94a3b8;
+}
+
+.stat p{
+    font-size:24px;
+    font-weight:bold;
+}
+
+#resultCard{
+    border:2px solid #22c55e;
+}
+
+#resultCard h2{
+    color:#22c55e;
+    margin-bottom:15px;
+}
+
+#resultCard p{
+    margin:10px 0;
+    font-size:18px;
+}
+
+canvas{
+    display:block;
+    width:100%;
+    height:320px;
+    max-height:400px;
+    background:white;
+    border-radius:15px;
+    padding:10px;
+    box-sizing:border-box;
+}
+
+@media(max-width:768px){
+
+    .stats{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+    .controls{
+        flex-direction:column;
+    }
+
+    select,
+    button{
+        width:100%;
+    }
+}
+
+@media(max-width:500px){
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    header h1{
+        font-size:1.5rem;
+    }
+
+    textarea{
+        min-height:140px;
+    }
+}

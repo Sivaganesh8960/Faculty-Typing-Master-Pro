@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Typing Master Pro</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>🏫 Faculty Typing Master Pro</h1>
+    <p>CBSE Faculty Typing Trainer</p>
+</header>
+
+<div class="container">
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+
+        <h2 id="rank">🌱 Beginner Faculty</h2>
+
+        <div class="progress">
+            <div id="progressFill"></div>
+        </div>
+
+        <p>
+            XP:
+            <span id="xp">0</span>
+        </p>
+
+        <p>🏅 Best WPM: <span id="bestWpmDisplay">0</span></p>
+        <p>🎯 Best Accuracy: <span id="bestAccDisplay">0%</span></p>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+
+        <select id="timerSelect">
+            <option value="30">30 Seconds</option>
+            <option value="60">1 Minute</option>
+            <option value="90">1.5 Minutes</option>
+            <option value="120" selected>2 Minutes</option>
+            <option value="180">3 Minutes</option>
+            <option value="240">4 Minutes</option>
+            <option value="300">5 Minutes</option>
+        </select>
+
+        <button id="startBtn">
+            🚀 Start Journey
+        </button>
+
+        <button
+            id="startTestBtn"
+            style="display:none;"
+        >
+            ▶ Start Test
+        </button>
+
+        <button
+            id="pauseBtn"
+            style="display:none; background:#f59e0b;"
+        >
+            ⏸ Pause
+        </button>
+
+        <button onclick="resetProgress()" style="background:#dc2626;">
+            🗑 Reset Progress
+        </button>
+
+    </div>
+
+    <p id="timerStatus" class="level-meta">Timer starts on first keystroke.</p>
+    <p id="performanceSuggestion" class="level-meta">💡 Start the test and keep a steady rhythm to meet the goal.</p>
+
+    <!-- Levels -->
+    <div id="levelContainer"></div>
+
+    <!-- Typing Area -->
+    <div class="typingCard">
+
+        <h3 id="levelTitle">
+            Select a level to begin
+        </h3>
+
+        <p id="levelDescription" class="level-description"></p>
+        <p id="levelProgress" class="level-meta"></p>
+        <p id="levelGoal" class="level-meta"></p>
+        <p id="levelBest" class="level-meta"></p>
+
+        <p id="targetText"></p>
+
+        <textarea
+            id="typingInput"
+            placeholder="Your typing appears here..."
+            disabled
+        ></textarea>
+
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+
+        <div class="stat">
+            <h3>⏱ Timer</h3>
+            <p id="timer">00:00</p>
+        </div>
+
+        <div class="stat">
+            <h3>⌨ WPM</h3>
+            <p id="wpm">0</p>
+        </div>
+
+        <div class="stat">
+            <h3>🎯 Accuracy</h3>
+            <p id="accuracy">100%</p>
+        </div>
+
+        <div class="stat">
+            <h3>❌ Errors</h3>
+            <p id="errors">0</p>
+        </div>
+
+    </div>
+
+    <!-- Results -->
+    <div
+        class="typingCard"
+        id="resultCard"
+        style="display:none;"
+    >
+
+        <h2>🏆 Test Results</h2>
+
+        <p>
+            <strong>WPM:</strong>
+            <span id="finalWpm"></span>
+        </p>
+
+        <p>
+            <strong>Accuracy:</strong>
+            <span id="finalAccuracy"></span>
+        </p>
+
+        <p>
+            <strong>Errors:</strong>
+            <span id="finalErrors"></span>
+        </p>
+
+        <p>
+            <strong>XP:</strong>
+            <span id="finalXp"></span>
+        </p>
+
+        <p>
+            <strong>Grade:</strong>
+            <span id="finalGrade"></span>
+        </p>
+
+        <p>
+            <strong>Rank:</strong>
+            <span id="finalRank"></span>
+        </p>
+
+        <button onclick="loadLevel(currentLevel)">
+            🔄 Retry Level
+        </button>
+
+        <button
+            id="nextLevelBtn"
+            style="background:#16a34a; margin-top:10px;"
+        >
+            ▶ Next Level
+        </button>
+
+    </div>
+
+    <!-- Chart -->
+    <canvas id="performanceChart"></canvas>
+
+    <div class="history-card" id="historyContainer">
+        <h3>Recent Attempts</h3>
+        <ul id="historyList"></ul>
+    </div>
+
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/performance.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
