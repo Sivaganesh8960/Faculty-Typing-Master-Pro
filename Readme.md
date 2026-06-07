@@ -34,44 +34,42 @@ A professional typing training platform designed for CBSE school faculty, admini
 
 ### Timer Modes
 
+* 30 Seconds
 * 1 Minute
+* 1.5 Minutes
+* 2 Minutes
 * 3 Minutes
+* 4 Minutes
 * 5 Minutes
 
 ### Analytics
 
-* Performance Charts
+* Performance Charts (via Chart.js)
 * Speed Tracking
 * Accuracy Analysis
+* Recent Attempt History
 
 ## Project Structure
 
 faculty-typing-master/
-
 ├── index.html
-
 ├── css/
 │   └── style.css
-
-├── js/
-│   ├── app.js
-│   ├── levels.js
-│   ├── timer.js
-│   ├── stats.js
-│   ├── chart.js
-│   └── storage.js
-
-├── assets/
-│   └── logo.png
-
-└── README.md
+└── js/
+    ├── app.js
+    ├── levels.js
+    ├── timer.js
+    ├── stats.js
+    ├── performance.js
+    ├── storage.js
+    └── utils.js
 
 ## Installation
 
-1. Download the project.
-2. Open the project folder in VS Code.
-3. Open index.html in a browser.
-4. Start your typing journey.
+1. Download the project files.
+2. Open the project folder in your preferred code editor (e.g., VS Code).
+3. Open `index.html` in any modern web browser.
+4. Start your typing journey!
 
 ## Faculty Rank System
 
@@ -86,9 +84,9 @@ faculty-typing-master/
 
 * HTML5
 * CSS3
-* JavaScript
-* Chart.js
-* Local Storage
+* JavaScript (ES6+)
+* Chart.js (via CDN)
+* Local Storage API
 
 ## Future Enhancements
 
