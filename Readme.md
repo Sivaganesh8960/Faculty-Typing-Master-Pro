@@ -1,6 +1,6 @@
 # Faculty Typing Master Pro
 
-A professional typing training platform designed for CBSE school faculty, administrative staff, and educators.
+A professional typing training platform designed for school faculty, administrative staff, and educators.
 
 ## Features
 
